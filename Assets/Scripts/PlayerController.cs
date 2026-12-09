@@ -1,0 +1,70 @@
+/**************************************************************
+* This script is attached to the player.
+* It steers the ship toward the mouse while the left button is
+* held and spawns an explosion when the ship hits something.
+*
+* Ethan
+* December 8, 2026 v1.0
+**************************************************************/
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerController : MonoBehaviour
+{
+    [SerializeField] private float thrustForce = 2.5f;
+    [SerializeField] private GameObject explosionEffect;
+
+    private Rigidbody2D playerRB;
+    private Vector2 thrustDirection;
+    private bool isDestroyed;
+
+    private void Start()
+    {
+        playerRB = GetComponent<Rigidbody2D>();
+    }
+
+    private void Update()
+    {
+        MovePlayerToMouse();
+    }
+
+    private void FixedUpdate()
+    {
+        if (!isDestroyed && thrustDirection != Vector2.zero)
+            playerRB.AddForce(thrustDirection * thrustForce);
+    }
+
+    private void MovePlayerToMouse()
+    {
+        thrustDirection = Vector2.zero;
+        Mouse mouse = Mouse.current;
+        if (mouse == null || !mouse.leftButton.isPressed)
+            return;
+
+        Camera gameCamera = Camera.main;
+        if (gameCamera == null)
+            return;
+
+        // Calculate the direction on the ship's plane.
+        Vector3 mousePosition = mouse.position.ReadValue();
+        mousePosition.z = gameCamera.WorldToScreenPoint(transform.position).z;
+        Vector3 target = gameCamera.ScreenToWorldPoint(mousePosition);
+        thrustDirection = ((Vector2)(target - transform.position)).normalized;
+
+        // Face the cursor while applying thrust on the physics timestep.
+        if (thrustDirection != Vector2.zero)
+            transform.up = thrustDirection;
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (isDestroyed)
+            return;
+
+        isDestroyed = true;
+        if (explosionEffect != null)
+            Instantiate(explosionEffect, transform.position, transform.rotation);
+
+        Destroy(gameObject);
+    }
+}
