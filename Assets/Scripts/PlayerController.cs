@@ -62,6 +62,7 @@ public class PlayerController : MonoBehaviour
             return;
 
         isDestroyed = true;
+        GameManager.gameOver = true;
         if (explosionEffect != null)
             Instantiate(explosionEffect, transform.position, transform.rotation);
 
