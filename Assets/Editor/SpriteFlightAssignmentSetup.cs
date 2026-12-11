@@ -41,12 +41,14 @@ public static class SpriteFlightAssignmentSetup
         var mat = AssetDatabase.LoadAssetAtPath<PhysicsMaterial2D>(MaterialPath);
         if (!mat) { mat = new PhysicsMaterial2D("PhysMat_Bouncy"); AssetDatabase.CreateAsset(mat, MaterialPath); }
         mat.bounciness = 1f;
+        mat.friction = 0f;
         EditorUtility.SetDirty(mat);
         foreach (Transform border in borders.transform)
             if (!border.GetComponent<BoxCollider2D>()) border.gameObject.AddComponent<BoxCollider2D>();
         var body = obstacle.GetComponent<Rigidbody2D>();
         if (!body) body = obstacle.AddComponent<Rigidbody2D>();
         body.gravityScale = 1f;
+        body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
         var collider = obstacle.GetComponent<PolygonCollider2D>();
         if (!collider) collider = obstacle.AddComponent<PolygonCollider2D>();
         collider.sharedMaterial = mat;

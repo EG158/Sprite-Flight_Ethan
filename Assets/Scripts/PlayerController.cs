@@ -15,12 +15,14 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private GameObject explosionEffect;
 
     private Rigidbody2D playerRB;
+    private AudioSource audioSource;
     private Vector2 thrustDirection;
     private bool isDestroyed;
 
     private void Start()
     {
         playerRB = GetComponent<Rigidbody2D>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     private void Update()
@@ -39,11 +41,19 @@ public class PlayerController : MonoBehaviour
         thrustDirection = Vector2.zero;
         Mouse mouse = Mouse.current;
         if (mouse == null || !mouse.leftButton.isPressed)
+        {
+            if (audioSource.isPlaying)
+                audioSource.Stop();
+
             return;
+        }
 
         Camera gameCamera = Camera.main;
         if (gameCamera == null)
             return;
+
+        if (!audioSource.isPlaying)
+            audioSource.Play();
 
         // Calculate the direction on the ship's plane.
         Vector3 mousePosition = mouse.position.ReadValue();

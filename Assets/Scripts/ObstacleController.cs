@@ -18,33 +18,45 @@ public class ObstacleController : MonoBehaviour
     [Range(1.5f, 2.5f)]
     [SerializeField] private float maxSize = 2.0f;
 
-    [Tooltip("The minimum speed of an obstacle")]
-    [Range(40f, 60f)]
-    [SerializeField] private float minSpeed = 50f;
+    [Tooltip("The minimum starting speed in units per second")]
+    [Min(0.1f)]
+    [SerializeField] private float minStartingSpeed = 2.2f;
 
-    [Tooltip("The maximum speed of an obstacle")]
-    [Range(100f, 200f)]
-    [SerializeField] private float maxSpeed = 150f;
+    [Tooltip("The maximum starting speed in units per second")]
+    [Min(0.1f)]
+    [SerializeField] private float maxStartingSpeed = 3.4f;
 
-    private Rigidbody2D ObstacleRB;
+    private const float MinBounceHeight = 10.5f;
+    private const float MaxBounceHeight = 12f;
+    private const float MinHorizontalSpeed = 1.5f;
+    private Rigidbody2D obstacleBody;
 
     private void Start()
     {
-        ObstacleRB = GetComponent<Rigidbody2D>();
-        RandomizeFields();
-    }
-
-    private void RandomizeFields()
-    {
-        // Set randomized size
+        obstacleBody = GetComponent<Rigidbody2D>();
         float randomSize = Random.Range(minSize, maxSize);
         transform.localScale = new Vector3(randomSize, randomSize, 1f);
 
-        // Set randomized movement vector
-        float randomSpeed = Random.Range(minSpeed, maxSpeed);
-        Vector2 randomDirection = Random.insideUnitCircle;
+        // Start at a diagonal so every obstacle travels across rows and columns.
+        float angle = (Random.Range(30f, 60f) + 90f * Random.Range(0, 4)) * Mathf.Deg2Rad;
+        Vector2 direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+        float randomSpeed = Random.Range(minStartingSpeed, maxStartingSpeed);
+        obstacleBody.linearVelocity = direction * randomSpeed;
+    }
 
-        // Add force in the selected direction with the selected speed
-        ObstacleRB.AddForce(randomDirection * randomSpeed);
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.name != "Border_Bottom")
+            return;
+
+        Vector2 velocity = obstacleBody.linearVelocity;
+        if (Mathf.Abs(velocity.x) < MinHorizontalSpeed)
+            velocity.x = obstacleBody.position.x > 0f ? -MinHorizontalSpeed : MinHorizontalSpeed;
+
+        // Set the launch speed for a bounce that reaches the upper half under gravity.
+        float gravity = -Physics2D.gravity.y * obstacleBody.gravityScale;
+        float bounceHeight = Random.Range(MinBounceHeight, MaxBounceHeight);
+        velocity.y = Mathf.Sqrt(2f * gravity * bounceHeight);
+        obstacleBody.linearVelocity = velocity;
     }
 }
