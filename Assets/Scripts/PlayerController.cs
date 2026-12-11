@@ -8,6 +8,7 @@
 **************************************************************/
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System;
 
 public class PlayerController : MonoBehaviour
 {
@@ -18,6 +19,9 @@ public class PlayerController : MonoBehaviour
     private AudioSource audioSource;
     private Vector2 thrustDirection;
     private bool isDestroyed;
+    private bool hasThrust;
+
+    public event Action FirstThrust;
 
     private void Start()
     {
@@ -32,8 +36,15 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (!isDestroyed && thrustDirection != Vector2.zero)
-            playerRB.AddForce(thrustDirection * thrustForce);
+        if (isDestroyed || thrustDirection == Vector2.zero)
+            return;
+
+        playerRB.AddForce(thrustDirection * thrustForce);
+        if (!hasThrust)
+        {
+            hasThrust = true;
+            FirstThrust?.Invoke();
+        }
     }
 
     private void MovePlayerToMouse()

@@ -1,14 +1,43 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
-    <ui:Label name="scoreLabel" text="Score: 0" picking-mode="Ignore"
-        style="position: relative; top: 20px; align-self: center; min-width: 128px; margin: 0;
-               padding: 6px 14px; -unity-text-align: middle-center; font-size: 24px;
+    <ui:VisualElement name="scoreHud" picking-mode="Ignore"
+        style="position: absolute; top: 20px; align-self: center; flex-direction: row;
+               align-items: center; padding: 6px 14px; background-color: rgba(16, 29, 47, 0.88);
+               border-width: 1px; border-color: rgba(119, 214, 219, 0.65); border-radius: 7px;
+               -unity-font-definition: url('../Fonts/RobotoMono-Bold.ttf');">
+        <ui:Label name="scoreLabel" text="Score: 0" picking-mode="Ignore"
+            style="margin: 0; font-size: 24px; color: rgb(236, 253, 255);" />
+        <ui:Label name="bestScoreLabel" text="Best Score: 0" picking-mode="Ignore"
+            style="margin: 0 0 0 18px; font-size: 17px; color: rgb(154, 231, 235);" />
+    </ui:VisualElement>
+
+    <ui:Label name="flightHint" text="Hold left mouse to fly" picking-mode="Ignore"
+        style="position: absolute; align-self: center; bottom: 36px; margin: 0; padding: 9px 16px;
+               font-size: 19px; -unity-text-align: middle-center;
                -unity-font-definition: url('../Fonts/RobotoMono-Bold.ttf');
-               color: rgb(236, 253, 255); background-color: rgba(16, 29, 47, 0.84);
+               color: rgb(236, 253, 255); background-color: rgba(16, 29, 47, 0.88);
                border-width: 1px; border-color: rgba(119, 214, 219, 0.65); border-radius: 7px;" />
-    <ui:Button name="RestartButton" text="Restart"
-        style="display: none; position: absolute; top: 50%; align-self: center; min-width: 176px;
-               margin: 0; padding: 10px 24px; -unity-text-align: middle-center; font-size: 24px;
-               -unity-font-definition: url('../Fonts/RobotoMono-Bold.ttf');
-               color: rgb(16, 29, 47); background-color: rgb(144, 227, 231);
-               border-width: 1px; border-color: rgb(206, 249, 250); border-radius: 7px;" />
+
+    <ui:VisualElement name="gameOverScreen" picking-mode="Ignore"
+        style="display: none; position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+               align-items: center; justify-content: center; background-color: rgba(6, 12, 24, 0.45);">
+        <ui:VisualElement name="gameOverPanel"
+            style="width: 88%; max-width: 360px; padding: 24px 28px; align-items: stretch;
+                   background-color: rgba(16, 29, 47, 0.97); border-width: 1px;
+                   border-color: rgb(119, 214, 219); border-radius: 12px;
+                   -unity-font-definition: url('../Fonts/RobotoMono-Bold.ttf');">
+            <ui:Label text="Game Over" name="gameOverTitle"
+                style="margin: 0 0 12px; font-size: 36px; -unity-text-align: middle-center;
+                       color: rgb(236, 253, 255);" />
+            <ui:Label name="finalScoreLabel" text="Final Score: 0"
+                style="margin: 0; font-size: 23px; -unity-text-align: middle-center;
+                       color: rgb(236, 253, 255);" />
+            <ui:Label name="finalBestScoreLabel" text="Best Score: 0"
+                style="margin: 4px 0 20px; font-size: 17px; -unity-text-align: middle-center;
+                       color: rgb(154, 231, 235);" />
+            <ui:Button name="RestartButton" text="Restart"
+                style="margin: 0; padding: 10px 24px; font-size: 23px; -unity-text-align: middle-center;
+                       color: rgb(16, 29, 47); background-color: rgb(144, 227, 231);
+                       border-width: 1px; border-color: rgb(206, 249, 250); border-radius: 7px;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
 </ui:UXML>

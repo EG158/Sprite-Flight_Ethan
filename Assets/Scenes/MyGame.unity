@@ -596,6 +596,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   uiDocument: {fileID: 1781716876}
+  player: {fileID: 2092703381}
   scoreMultiplier: 10
 --- !u!4 &1123578015
 Transform:
